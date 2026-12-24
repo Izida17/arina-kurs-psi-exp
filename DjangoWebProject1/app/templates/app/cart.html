@@ -1,0 +1,58 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Корзина</h2>
+<p class="catalog-lead">Текущий заказ. Количество можно изменить до оформления.</p>
+
+{% if cart.items.all %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Услуга</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for line in cart.items.all %}
+        <tr>
+            <td><a href="{% url 'catalog_item' parameter=line.service.id %}">{{ line.service.name }}</a></td>
+            <td>{{ line.price_display }}</td>
+            <td>
+                <form method="post" class="form-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update">
+                    <input type="hidden" name="item_id" value="{{ line.id }}">
+                    <input type="number" name="quantity" value="{{ line.quantity }}" min="1" class="form-control" style="width:80px;">
+                    <button type="submit" class="btn btn-default">Ок</button>
+                </form>
+            </td>
+            <td>{{ line.line_total_display }}</td>
+            <td>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="remove">
+                    <input type="hidden" name="item_id" value="{{ line.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="catalog-price">Итого: {{ cart.total_display }}</p>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="checkout">
+    <p>
+        <label>Комментарий к заказу</label><br>
+        <textarea name="comment" class="form-control" rows="3"></textarea>
+    </p>
+    <button type="submit" class="btn btn-primary">Оформить заказ</button>
+</form>
+{% else %}
+<p>Корзина пуста. Выберите услугу в <a href="{% url 'catalog' %}">каталоге</a>.</p>
+{% endif %}
+{% endblock %}

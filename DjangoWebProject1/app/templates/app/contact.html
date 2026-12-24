@@ -1,0 +1,51 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+
+<h2>Контакты</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Записаться на консультацию</h3>
+        <p>
+            <strong>WhatsApp / Telegram:</strong>
+
+            <a href="https://wa.me/79113778811" target="_blank">@viva0stress</a>
+
+            <a href="https://t.me/viva0stress" target="_blank">@viva0stress</a>
+        </p>
+
+        <p>
+            <strong>Телефон:</strong>
+
+            <a href="tel:+79113778811">+7 (911) 377-88-11</a>
+        </p>
+
+        <p>Предварительная консультация — бесплатно (20 минут)</p>
+    </div>
+
+    <div class="col-md-6">
+        <h3>Как проходит запись</h3>
+        <ol>
+            <li>Напишите в WhatsApp/Telegram или позвоните</li>
+            <li>Мы договоримся о дате и времени бесплатной предварительной консультации</li>
+            <li>Если всё подходит — переходим к платным сессиям</li>
+        </ol>
+
+        <p><strong>Работаем онлайн</strong> — удобно и конфиденциально из любого города.</p>
+        <p><strong>Адрес:</strong> г. Псков. Кабинет сообщаем после предварительной консультации.</p>
+    </div>
+</div>
+
+<h3>Написать центру</h3>
+<form method="post" class="col-md-8" style="padding-left:0;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+<div class="clearfix"></div>
+
+<h3>Разработчик сайта</h3>
+<p>Сайт разработан студенткой Ариной в рамках курсового проекта по дисциплине «Веб-программирование» (Python, Django, Visual Studio 2022).</p>
+
+{% endblock %}

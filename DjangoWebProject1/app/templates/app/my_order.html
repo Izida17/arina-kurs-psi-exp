@@ -1,0 +1,67 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<p class="catalog-back"><a href="{% url 'my_orders' %}">← Мои заказы</a></p>
+<h2>Заказ №{{ order.id }}</h2>
+<p>Дата: {{ order.created|date:"d.m.Y H:i" }}</p>
+<p>Статус: <strong>{{ order.status_label }}</strong></p>
+{% if order.comment %}<p>Комментарий: {{ order.comment }}</p>{% endif %}
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Услуга</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for line in order.items.all %}
+        <tr>
+            <td>{{ line.service.name }}</td>
+            <td>{{ line.price_display }}</td>
+            <td>
+                {% if order.status == 'new' %}
+                <form method="post" class="form-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update">
+                    <input type="hidden" name="item_id" value="{{ line.id }}">
+                    <input type="number" name="quantity" value="{{ line.quantity }}" min="1" class="form-control" style="width:80px;">
+                    <button class="btn btn-default" type="submit">Ок</button>
+                </form>
+                {% else %}
+                {{ line.quantity }}
+                {% endif %}
+            </td>
+            <td>{{ line.line_total_display }}</td>
+            <td>
+                {% if order.status == 'new' %}
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="remove">
+                    <input type="hidden" name="item_id" value="{{ line.id }}">
+                    <button class="btn btn-danger btn-sm" type="submit">Удалить</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="catalog-price">Итого: {{ order.total_display }}</p>
+
+{% if order.status == 'new' %}
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="comment">
+    <p>
+        <label>Комментарий</label><br>
+        <textarea name="comment" class="form-control" rows="3">{{ order.comment }}</textarea>
+    </p>
+    <button class="btn btn-primary" type="submit">Сохранить комментарий</button>
+</form>
+<form method="post" style="margin-top:12px;">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="delete">
+    <button class="btn btn-danger" type="submit">Удалить заказ</button>
+</form>
+{% else %}
+<p>Заказ уже передан менеджеру, поэтому состав изменить нельзя.</p>
+{% endif %}
+{% endblock %}

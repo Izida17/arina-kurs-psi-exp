@@ -1,0 +1,15 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+<p class="catalog-lead">Новости центра «Пси-Эксперт», сначала самые свежие.</p>
+{% for post in posts %}
+<div class="catalog-card">
+    <h3><a href="{% url 'newspost' parameter=post.id %}">{{ post.title }}</a></h3>
+    <p><small>{{ post.posted|date:"d.m.Y H:i" }}</small></p>
+    <p>{{ post.description }}</p>
+</div>
+{% empty %}
+<p>Новостей пока нет.</p>
+{% endfor %}
+{% endblock %}

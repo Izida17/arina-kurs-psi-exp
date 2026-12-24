@@ -1,0 +1,21 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Обращения с сайта</h2>
+<table class="table table-bordered">
+    <thead><tr><th>Дата</th><th>Имя</th><th>E-mail</th><th>Сообщение</th><th></th></tr></thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.created|date:"d.m.Y H:i" }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.text|linebreaksbr }}</td>
+            <td><a href="{% url 'manage_message_delete' parameter=item.id %}">Удалить</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Обращений пока нет.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

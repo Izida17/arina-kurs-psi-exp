@@ -1,0 +1,21 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Мои статьи</h2>
+<p><a class="btn btn-primary" href="{% url 'newpost' %}">Новая статья</a></p>
+{% for post in posts %}
+<div class="blog-post">
+    <h3>{{ post.title }}</h3>
+    <h5>{{ post.posted|date:"d.m.Y H:i" }}{% if post.author %} · {{ post.author }}{% endif %}</h5>
+    <p>{{ post.description }}</p>
+    <p>
+        <a href="{% url 'blogpost' parameter=post.id %}">Открыть</a>
+        · <a href="{% url 'editpost' parameter=post.id %}">Править</a>
+        · <a href="{% url 'deletepost' parameter=post.id %}">Удалить</a>
+    </p>
+    <hr />
+</div>
+{% empty %}
+<p>Своих статей пока нет.</p>
+{% endfor %}
+{% endblock %}

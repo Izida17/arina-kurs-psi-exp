@@ -1,0 +1,28 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<p class="catalog-back"><a href="{% url 'manager_orders' %}">← Все заказы</a></p>
+<h2>Заказ №{{ order.id }}</h2>
+<p>Клиент: {{ order.user.username }}{% if order.user.email %} ({{ order.user.email }}){% endif %}</p>
+<p>Дата: {{ order.created|date:"d.m.Y H:i" }}</p>
+
+<table class="table table-bordered">
+    <thead><tr><th>Услуга</th><th>Количество</th><th>Сумма</th></tr></thead>
+    <tbody>
+        {% for line in order.items.all %}
+        <tr>
+            <td>{{ line.service.name }}</td>
+            <td>{{ line.quantity }}</td>
+            <td>{{ line.line_total_display }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="catalog-price">Итого: {{ order.total_display }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Сохранить статус</button>
+</form>
+{% endblock %}

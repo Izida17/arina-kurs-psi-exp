@@ -1,0 +1,9 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Правила сайта</h2>
+<div>{{ rules.text|linebreaks }}</div>
+{% if is_admin %}
+<p><a class="btn btn-primary" href="{% url 'manage_rules' %}">Изменить правила</a></p>
+{% endif %}
+{% endblock %}

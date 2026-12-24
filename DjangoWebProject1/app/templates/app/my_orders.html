@@ -1,0 +1,24 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Мои заказы</h2>
+<p class="catalog-lead">История заказов. Новый заказ можно открыть, изменить или удалить.</p>
+<table class="table table-striped">
+    <thead>
+        <tr><th>№</th><th>Дата</th><th>Статус</th><th>Сумма</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.created|date:"d.m.Y H:i" }}</td>
+            <td>{{ order.status_label }}</td>
+            <td>{{ order.total_display }}</td>
+            <td><a href="{% url 'my_order' parameter=order.id %}">Открыть</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Заказов пока нет.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
